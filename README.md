@@ -14,7 +14,7 @@
 <p align="center"><sub>On Track · 快速模式实际渲染帧 · 从左到右为滚动进度 0%、50%、100%</sub></p>
 
 > [!IMPORTANT]
-> **非官方复刻，仅供个人本地学习与非商业研究。** 项目沿用[参考站点](https://landonorris.com/)的部分代码、设计和媒体，与 Lando Norris、McLaren、Formula 1、OFF+BRAND 及相关品牌无隶属或背书关系。整站再分发授权尚未确认。请保持仓库私有，勿开启 GitHub Pages。
+> **非官方复刻，仅供个人本地学习与非商业研究。** 项目沿用[参考站点](https://landonorris.com/)的部分代码、设计和媒体，与 Lando Norris、McLaren、Formula 1、OFF+BRAND 及相关品牌无隶属或背书关系。整站再分发授权尚未确认。仓库可见性不代表素材授权，请勿直接部署整站。
 
 ## 快速开始
 

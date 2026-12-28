@@ -14,7 +14,7 @@ Compare real-time WebGL with pre-rendered helmet views, scrub a rotation by scro
 <p align="center"><sub>On Track · Actual fallback frames at 0%, 50% and 100% scroll progress</sub></p>
 
 > [!IMPORTANT]
-> **Unofficial reconstruction for private, non-commercial study.** This project has no affiliation with or endorsement from Lando Norris, McLaren, Formula 1, OFF+BRAND or the featured brands. It contains adapted site code and third-party media. Permission to redistribute the complete site has not been established. Keep the repository private and GitHub Pages disabled.
+> **Unofficial reconstruction for private, non-commercial study.** This project has no affiliation with or endorsement from Lando Norris, McLaren, Formula 1, OFF+BRAND or the featured brands. It contains adapted site code and third-party media. Permission to redistribute the complete site has not been established. Repository visibility does not grant rights to third-party material. Please do not deploy this site as-is.
 
 This runnable snapshot explores how a motorsport website coordinates real-time graphics, scroll progress and touch input. It builds on an existing reconstruction and retains parts of the original site’s markup, bundled scripts and assets. The upstream build system and backend are not included.
 
