@@ -1,10 +1,7 @@
-# LN4 · WebGL and interaction study
-
-![Node.js 24](https://img.shields.io/badge/Node.js-24-417E38?style=flat-square) ![WebGL 2](https://img.shields.io/badge/WebGL-2-252820?style=flat-square&labelColor=50554A) ![Canvas fallback](https://img.shields.io/badge/Canvas-fallback-CEE94A?style=flat-square) ![Unofficial study](https://img.shields.io/badge/Unofficial-study-51564B?style=flat-square)
-
-Compare real-time WebGL with pre-rendered helmet views, scrub a rotation by scrolling, and explore label placement on a rotating circuit.
-
-[简体中文](README.md) · [Quick start](#run-locally) · [Rendering](#rendering) · [Troubleshooting](#troubleshooting) · [Sources and rights](THIRD_PARTY.md) · [Reference site](https://landonorris.com/)
+<h1 align="center">Lando Norris · Official Website Recreation</h1>
+<p align="center">An independent front-end study of Formula 1 driver Lando Norris’s personal website, <strong>landonorris.com</strong>.</p>
+<p align="center"><a href="https://headhunterz01.github.io/lando-norris-source/"><strong>Live demo</strong></a> · <a href="https://landonorris.com/"><strong>Original website</strong></a> · <a href="https://headhunterz01.github.io/lando-norris-source/calendar/"><strong>Circuit explorer</strong></a> · <a href="https://headhunterz01.github.io/lando-norris-source/?mode=static"><strong>Quick mode</strong></a> · <a href="README.md"><strong>简体中文</strong></a></p>
+<p align="center"><img alt="Node.js 24" src="https://img.shields.io/badge/Node.js-24-417E38?style=flat-square"> <img alt="WebGL 2" src="https://img.shields.io/badge/WebGL-2-252820?style=flat-square&amp;labelColor=50554A"> <img alt="Canvas fallback" src="https://img.shields.io/badge/Canvas-fallback-CEE94A?style=flat-square"> <img alt="Unofficial study" src="https://img.shields.io/badge/Unofficial-study-51564B?style=flat-square"></p>
 
 <p align="center">
   <img src="dist/renders/turn-0.webp" width="31%" alt="Helmet at the start">
@@ -14,9 +11,21 @@ Compare real-time WebGL with pre-rendered helmet views, scrub a rotation by scro
 <p align="center"><sub>On Track · Actual fallback frames at 0%, 50% and 100% scroll progress</sub></p>
 
 > [!IMPORTANT]
-> **Unofficial reconstruction for private, non-commercial study.** This project has no affiliation with or endorsement from Lando Norris, McLaren, Formula 1, OFF+BRAND or the featured brands. It contains adapted site code and third-party media. Permission to redistribute the complete site has not been established. Repository visibility does not grant rights to third-party material. Please do not deploy this site as-is.
+> **Unofficial reconstruction for personal, non-commercial study.** This project has no affiliation with or endorsement from Lando Norris, McLaren, Formula 1, OFF+BRAND or the featured brands. It contains adapted site code and third-party media. Permission to redistribute the complete site has not been established. Repository visibility does not grant rights to third-party material. The preview grants no permission to republish the site.
 
 This runnable snapshot explores how a motorsport website coordinates real-time graphics, scroll progress and touch input. It builds on an existing reconstruction and retains parts of the original site’s markup, bundled scripts and assets. The upstream build system and backend are not included.
+
+[简体中文](README.md) · [Quick start](#run-locally) · [Rendering](#rendering) · [Troubleshooting](#troubleshooting) · [Sources and rights](THIRD_PARTY.md) · [Reference site](https://landonorris.com/)
+
+## What the recreation covers
+
+The preview follows five pages from the original site. Compare the helmet on the home page with the one in **On Track**. The first responds to your pointer, while the second follows your position on the page. The calendar is a snapshot. Results, partners and photography can differ from the live site.
+
+- **Scroll and rewind** · [kinematics.js](dist/kinematics.js) maps progress to 145 poses in quick mode. A blend of 22% linear and 78% eased motion keeps the helmet moving near both ends. Reverse the scroll at 50% and the sequence retraces frame 72.
+- **Touch input** · A sideways swipe must travel at least 1.32 times as far horizontally as vertically and pass a distance or speed check. Try a diagonal scroll in the gallery, then a short horizontal flick.
+- **Texture loading** · [site.js](dist/site.js) gives compressed textures 12 seconds to load before trying WebP on failure. This fallback changes the texture format independently of the quick renderer.
+
+The [Pages build](build-pages.py) rewrites root paths for the project URL and adds an unofficial label. The local snapshot in `dist/` stays unchanged. The published branch is `gh-pages`.
 
 ## Run locally
 
@@ -47,11 +56,11 @@ For a phone on the same trusted Wi-Fi network, run `npm run phone` and open the 
 
 | Page | Interaction |
 | --- | --- |
-| [Home](http://127.0.0.1:8765/) | Move the pointer over the helmet. On a phone, toggle the hand icon to lock and release page scrolling. |
-| [On Track](http://127.0.0.1:8765/on-track) | Reverse the scroll direction to inspect the helmet rotation. |
-| [Calendar](http://127.0.0.1:8765/calendar) | Drag a circuit horizontally or switch races in quick succession. |
-| [Off Track](http://127.0.0.1:8765/off-track) | Open and swipe through the gallery. |
-| [Partnerships](http://127.0.0.1:8765/partnerships) | Inspect the local partner layout. External links leave this project. |
+| [Home](https://headhunterz01.github.io/lando-norris-source/) | Move the pointer over the helmet. On a phone, toggle the hand icon to lock and release page scrolling. |
+| [On Track](https://headhunterz01.github.io/lando-norris-source/on-track/) | Reverse the scroll direction to inspect the helmet rotation. |
+| [Calendar](https://headhunterz01.github.io/lando-norris-source/calendar/) | Drag a circuit horizontally or switch races in quick succession. |
+| [Off Track](https://headhunterz01.github.io/lando-norris-source/off-track/) | Open and swipe through the gallery. |
+| [Partnerships](https://headhunterz01.github.io/lando-norris-source/partnerships/) | Inspect the local partner layout. External links leave this project. |
 
 ## Rendering
 
@@ -65,7 +74,7 @@ flowchart TD
     E -->|Model failure or lost context| F
 ```
 
-Automatic mode checks graphics support and respects reduced motion. Use [full WebGL 2](http://127.0.0.1:8765/?mode=full), [lower resolution WebGL 2](http://127.0.0.1:8765/?mode=eco), [layered rendering](http://127.0.0.1:8765/?mode=static) or the [lightweight site](http://127.0.0.1:8765/lite/). Layered rendering approximates lighting and rotation using pre-rendered views and Canvas.
+Automatic mode checks graphics support and respects reduced motion. Use [full WebGL 2](https://headhunterz01.github.io/lando-norris-source/?mode=full), [lower resolution WebGL 2](https://headhunterz01.github.io/lando-norris-source/?mode=eco), [layered rendering](https://headhunterz01.github.io/lando-norris-source/?mode=static) or the [lightweight site](https://headhunterz01.github.io/lando-norris-source/lite//). Layered rendering approximates lighting and rotation using pre-rendered views and Canvas.
 
 ## Engineering notes
 

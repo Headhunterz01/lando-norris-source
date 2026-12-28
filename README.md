@@ -1,10 +1,7 @@
-# LN4 · 赛车网站交互研究
-
-![Node.js 24](https://img.shields.io/badge/Node.js-24-417E38?style=flat-square) ![WebGL 2](https://img.shields.io/badge/WebGL-2-252820?style=flat-square&labelColor=50554A) ![Canvas fallback](https://img.shields.io/badge/Canvas-fallback-CEE94A?style=flat-square) ![Unofficial study](https://img.shields.io/badge/Unofficial-study-51564B?style=flat-square)
-
-用同一顶头盔对比实时 WebGL 与预渲染效果，观察滚动如何控制三维姿态，以及手机上的赛道标记如何避让。
-
-[快速开始](#快速开始) · [体验路线](#体验路线) · [渲染流程](#渲染流程) · [常见问题](#常见问题) · [权利说明](THIRD_PARTY.md) · [English](README.en.md)
+<h1 align="center">Lando Norris · 个人官网复刻</h1>
+<p align="center">复刻对象为 F1 车手兰多·诺里斯（Lando Norris）的个人官方网站 <strong>landonorris.com</strong>。</p>
+<p align="center"><a href="https://headhunterz01.github.io/lando-norris-source/"><strong>在线演示</strong></a> · <a href="https://landonorris.com/"><strong>访问原站</strong></a> · <a href="https://headhunterz01.github.io/lando-norris-source/calendar/"><strong>赛道可视化</strong></a> · <a href="https://headhunterz01.github.io/lando-norris-source/?mode=static"><strong>快速模式</strong></a> · <a href="README.en.md"><strong>English</strong></a></p>
+<p align="center"><img alt="Node.js 24" src="https://img.shields.io/badge/Node.js-24-417E38?style=flat-square"> <img alt="WebGL 2" src="https://img.shields.io/badge/WebGL-2-252820?style=flat-square&amp;labelColor=50554A"> <img alt="Canvas fallback" src="https://img.shields.io/badge/Canvas-fallback-CEE94A?style=flat-square"> <img alt="Unofficial study" src="https://img.shields.io/badge/Unofficial-study-51564B?style=flat-square"></p>
 
 <p align="center">
   <img src="dist/renders/turn-0.webp" width="31%" alt="滚动起点的头盔">
@@ -14,7 +11,21 @@
 <p align="center"><sub>On Track · 快速模式实际渲染帧 · 从左到右为滚动进度 0%、50%、100%</sub></p>
 
 > [!IMPORTANT]
-> **非官方复刻，仅供个人本地学习与非商业研究。** 项目沿用[参考站点](https://landonorris.com/)的部分代码、设计和媒体，与 Lando Norris、McLaren、Formula 1、OFF+BRAND 及相关品牌无隶属或背书关系。整站再分发授权尚未确认。仓库可见性不代表素材授权，请勿直接部署整站。
+> **非官方复刻，仅供个人学习与非商业研究。** 项目沿用[参考站点](https://landonorris.com/)的部分代码、设计和媒体，与 Lando Norris、McLaren、Formula 1、OFF+BRAND 及相关品牌无隶属或背书关系。整站再分发授权尚未确认。仓库可见性不代表素材授权，演示链接仅供体验，未授予二次发布许可。
+
+[快速开始](#快速开始) · [体验路线](#体验路线) · [渲染流程](#渲染流程) · [常见问题](#常见问题) · [权利说明](THIRD_PARTY.md) · [English](README.en.md)
+
+## 复刻了什么
+
+原站把车手生涯、赛历和场外生活串在五个页面里。建议先看首页，再进入 **On Track**。同一顶头盔在首页跟随指针转动，到了 On Track，转动的节奏由滚动位置决定。赛历、照片与合作方信息保留的是快照时的内容，不会随官网更新。
+
+| 交互细节 | 怎么体验 | 实现方式 |
+| --- | --- | --- |
+| 头盔转动与回放 | 快速模式下滚到一半，再反向滚动 | [运动曲线](dist/kinematics.js)把进度映射到 145 个姿态。线性部分占 22%，缓动占 78%，两端转得慢，中段转得快。进度 50% 对应第 72 号帧。 |
+| 相册手势 | 在手机上先斜向滚动，再向左快速轻扫 | [手势判定](dist/kinematics.js)要求横向位移超过纵向的 1.32 倍，并满足距离或速度条件，减少上下滚动时的误切。 |
+| 贴图加载 | 在浏览器网络面板里筛选 `ktx2` 和 `webp` | [资源加载逻辑](dist/site.js)为压缩贴图设置 12 秒超时，加载失败时尝试对应的 WebP。更换贴图格式后仍可保留实时三维效果。 |
+
+在线演示由 `gh-pages` 分支发布。[构建脚本](build-pages.py)将资源和导航地址调整到项目子目录，给演示页加上非官方标识，保留 `dist/` 中的本地版本。
 
 ## 快速开始
 
@@ -45,15 +56,15 @@ LN4 running at http://127.0.0.1:8765
 
 | 页面 | 试一试 | 观察什么 |
 | --- | --- | --- |
-| [首页](http://127.0.0.1:8765/) | 移动指针。手机上点右下角手势按钮，再用手指滑动 | 头盔沿指针轨迹显现。再次点按按钮恢复页面滚动 |
-| [On Track](http://127.0.0.1:8765/on-track) | 滚到头盔区域，中途反向滑动 | 旋转角度跟随滚动进度回退 |
-| [Calendar](http://127.0.0.1:8765/calendar) | 选吉达站，横拖赛道，再连续切站 | 弯号随视角避让，最终选中行与赛道详情一致 |
-| [Off Track](http://127.0.0.1:8765/off-track) | 打开照片，横滑切换，按 Esc 关闭 | 相册回到之前的浏览位置 |
-| [Partnerships](http://127.0.0.1:8765/partnerships) | 从页脚进入合作方页面 | 浏览品牌布局。点击外部链接会离开本地站点 |
+| [首页](https://headhunterz01.github.io/lando-norris-source/) | 移动指针。手机上点右下角手势按钮，再用手指滑动 | 头盔沿指针轨迹显现。再次点按按钮恢复页面滚动 |
+| [On Track](https://headhunterz01.github.io/lando-norris-source/on-track/) | 滚到头盔区域，中途反向滑动 | 旋转角度跟随滚动进度回退 |
+| [Calendar](https://headhunterz01.github.io/lando-norris-source/calendar/) | 选吉达站，横拖赛道，再连续切站 | 弯号随视角避让，最终选中行与赛道详情一致 |
+| [Off Track](https://headhunterz01.github.io/lando-norris-source/off-track/) | 打开照片，横滑切换，按 Esc 关闭 | 相册回到之前的浏览位置 |
+| [Partnerships](https://headhunterz01.github.io/lando-norris-source/partnerships/) | 从页脚进入合作方页面 | 浏览品牌布局。点击外部链接会离开本地站点 |
 
 ## 渲染流程
 
-同一页面有多条显示路径。可以先打开 [完整三维](http://127.0.0.1:8765/on-track?mode=full) 和 [快速模式](http://127.0.0.1:8765/on-track?mode=static)，滚到相同位置，对比镜面反射和旋转连续性。
+同一页面有多条显示路径。可以先打开 [完整三维](https://headhunterz01.github.io/lando-norris-source/on-track/?mode=full) 和 [快速模式](https://headhunterz01.github.io/lando-norris-source/on-track/?mode=static)，滚到相同位置，对比镜面反射和旋转连续性。
 
 ```mermaid
 flowchart TD
@@ -106,7 +117,7 @@ lando-norris-source/
 | --- | --- |
 | 双击 HTML 后只有空白或缺少模型 | 资源使用站点根路径。请启动本地服务，通过 HTTP 访问 |
 | 终端显示 `EADDRINUSE` | 运行 `npm run dev -- --port 8787`，改用终端打印的地址 |
-| 三维加载慢或图形异常 | 先试 [快速模式](http://127.0.0.1:8765/?mode=static)。若仍异常，检查下载的 `dist/` 是否完整 |
+| 三维加载慢或图形异常 | 先试 [快速模式](https://headhunterz01.github.io/lando-norris-source/?mode=static)。若仍异常，检查下载的 `dist/` 是否完整 |
 | 手机上某些弯号暂时消失 | 空间不足时会优先保留起点和 DRS，其余弯号可能只显示锚点。横拖旋转可改变可见范围 |
 | 手机打不开电脑的地址 | 确认运行的是 `npm run phone`，使用终端给出的局域网地址。手机上的 `127.0.0.1` 指向手机自身 |
 
