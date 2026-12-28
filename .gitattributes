@@ -1,0 +1,6 @@
+dist/** -text
+dist/vendor/** linguist-vendored
+dist/gl/** linguist-vendored
+dist/rive/** linguist-vendored
+*.md text eol=lf
+*.mjs text eol=lf

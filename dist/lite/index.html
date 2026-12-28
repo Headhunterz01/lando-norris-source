@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f4f4ed">
+  <meta name="description" content="An independent, interactive design recreation of Lando Norris’s website. Explore the driver, the helmets and life away from the circuit.">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Lando Norris — Design Recreation</title>
+  <link rel="icon" href="assets/ln4-LN-logo-svg.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/Brier-Bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/MonaSans-VariableFont_wdth-wght.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script src="race-data.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="header" id="header">
+    <a class="wordmark" href="#/" aria-label="Lando Norris home"><span>LANDO</span><strong>NORRIS</strong></a>
+    <a class="monogram" href="#/" aria-label="Home"><img src="assets/ln4-LN-logo-svg.svg" alt="LN"></a>
+    <div class="header-actions">
+      <a class="store-button" href="https://store.landonorris.com/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 8-2 12h16L18 8M9 8V6a3 3 0 0 1 6 0v2"/></svg><span>Store</span><span class="external-arrow">↗</span></a>
+      <button id="menu-toggle" class="menu-toggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+    </div>
+  </header>
+  <dialog class="menu" id="menu" aria-label="Main navigation">
+    <div class="menu-layout">
+      <div class="menu-photo"><img id="menu-photo" src="assets/ln4-menu-img-1.webp" alt="Lando Norris wearing his helmet"><span class="micro">All in. Every day.</span></div>
+      <div class="menu-content"><p class="micro">Explore the world of Lando</p>
+        <nav class="menu-links">
+          <a href="#/" data-menu-image="ln4-menu-img-1.webp"><span>01</span>Home<i>↗</i></a>
+          <a href="#/on-track" data-menu-image="ln4-menu-img-5.webp"><span>02</span>On track<i>↗</i></a>
+          <a href="#/off-track" data-menu-image="ln4-menu-img-3.webp"><span>03</span>Off track<i>↗</i></a>
+          <a href="#/calendar" data-menu-image="ln4-menu-img-2.webp"><span>04</span>Calendar<i>↗</i></a>
+          <a href="#/partners" data-menu-image="ln4-menu-img-4.webp"><span>05</span>Partners<i>↗</i></a>
+        </nav>
+        <div class="menu-bottom"><a href="https://www.instagram.com/lando/" target="_blank" rel="noopener noreferrer">Instagram ↗</a><a href="https://www.youtube.com/@LandoNorris" target="_blank" rel="noopener noreferrer">YouTube ↗</a><span>McLaren F1 · Since 2019</span></div>
+      </div>
+    </div>
+  </dialog>
+  <main id="main" tabindex="-1"></main>
+  <footer id="footer"></footer>
+  <dialog id="detail-dialog" class="detail-dialog" aria-labelledby="detail-title"><button class="dialog-close" aria-label="Close details">×</button><div id="detail-content"></div></dialog>
+  <div class="page-wipe" aria-hidden="true"><img src="assets/ln4-LN-logo-svg.svg" alt=""></div>
+  <noscript><p class="no-script">Please enable JavaScript to explore this interactive design recreation.</p></noscript>
+</body>
+</html>
