@@ -2,7 +2,7 @@
 // The original SVG stays visible until the first canvas frame is ready.
 let circuits;
 export async function mount(target, signal) {
-  circuits ??= fetch('/courses/projection.json').then(r=>{
+  circuits ??= fetch('/lando-norris-source/courses/projection.json').then(r=>{
     if (!r.ok)throw new Error('Missing local circuit geometry');
     return r.json();
   });

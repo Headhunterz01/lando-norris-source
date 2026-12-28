@@ -111,7 +111,7 @@ export function mount(container, wrap, signal, paused, curves) {
     if(key===lastKey || now-lastSwap<55)return;
     let pic=memo.get(key);
     if(!pic){
-      pic=new Image();pic.decoding='async';pic.src='/renders/'+key+'.webp';
+      pic=new Image();pic.decoding='async';pic.src='/lando-norris-source/renders/'+key+'.webp';
       memo.set(key,pic);
       if(memo.size>8)memo.delete(memo.keys().next().value);
     }
@@ -202,7 +202,7 @@ export function mount(container, wrap, signal, paused, curves) {
   signal.addEventListener('abort',()=>{
     cancelAnimationFrame(raf);observer.disconnect();memo.clear();base.onload=null;
   },{once:true});
-  base.onload=resize;base.src='/renders/gold.webp?v=motion';memo.set('gold',base);
+  base.onload=resize;base.src='/lando-norris-source/renders/gold.webp?v=motion';memo.set('gold',base);
   resize();
   return enabled=>{
     if(enabled===active)return;

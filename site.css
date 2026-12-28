@@ -34,7 +34,7 @@ html:has(.study-detail[open]) {overflow:hidden;overscroll-behavior:none}
 }
 .study-panel::before {
   content:"";pointer-events:none;position:absolute;inset:0;z-index:-1;
-  background:center/cover url('/contours.svg');opacity:.085;
+  background:center/cover url('/lando-norris-source/contours.svg');opacity:.085;
 }
 .study-tools,.study-controls {display:flex;align-items:center;gap:16px}
 .study-category {color:var(--lime);margin-right:auto;letter-spacing:.025em}
@@ -105,7 +105,7 @@ html:has(.study-detail[open]) {overflow:hidden;overscroll-behavior:none}
 .study-contour,.study-face,.study-wire,.study-helmet {position:absolute;pointer-events:none}
 .study-contour {
   inset:-6%;
-  background: url('/contours.svg') center / cover no-repeat;
+  background: url('/lando-norris-source/contours.svg') center / cover no-repeat;
   opacity:.68;
   transform: translate(var(--shift-x,0),var(--shift-y,0));
   transition: transform .55s ease-out;
@@ -116,8 +116,8 @@ html:has(.study-detail[open]) {overflow:hidden;overscroll-behavior:none}
   top:-13.1svh;
   left:50%;
   transform:translateX(-50%);
-  background:center / contain no-repeat url('/gl/textures/head/webp/diffuse.webp');
-  mask: center/contain no-repeat url('/gl/textures/head/webp/alpha.webp');
+  background:center / contain no-repeat url('/lando-norris-source/gl/textures/head/webp/diffuse.webp');
+  mask: center/contain no-repeat url('/lando-norris-source/gl/textures/head/webp/alpha.webp');
   mask-mode:luminance;
 }
 .study-helmet,.study-wire {
@@ -125,15 +125,15 @@ html:has(.study-detail[open]) {overflow:hidden;overscroll-behavior:none}
   top:0;left:50%;transform:translateX(-50%);
   max-width:none;
 }
-.study-wire {background:center/contain no-repeat url('/renders/mesh.webp?v=motion');opacity:.21;mask-image:linear-gradient(black 35%,transparent 65%)}
+.study-wire {background:center/contain no-repeat url('/lando-norris-source/renders/mesh.webp?v=motion');opacity:.21;mask-image:linear-gradient(black 35%,transparent 65%)}
 .home-hero:has([data-scroll-disabled=true]) {touch-action:none}
 .gl-fallback .home-marquee {background:#282c20;opacity:var(--heading-in);overflow:hidden}
 .gl-fallback .home-marquee::before {
   content:"";position:absolute;inset:0;
-  background: url('/contours.svg') center/cover no-repeat;opacity:.08;
+  background: url('/lando-norris-source/contours.svg') center/cover no-repeat;opacity:.08;
 }
 .gl-fallback .marquee-gl-target {
-  background:linear-gradient(#494c417a,#494c417a),url('/gl/textures/head/webp/diffuse.webp') calc(50% + 10px) 50% / 127% auto no-repeat;
+  background:linear-gradient(#494c417a,#494c417a),url('/lando-norris-source/gl/textures/head/webp/diffuse.webp') calc(50% + 10px) 50% / 127% auto no-repeat;
   background-color:#494c41;
   background-blend-mode:normal,luminosity;
 }
@@ -154,7 +154,7 @@ html:has(.study-detail[open]) {overflow:hidden;overscroll-behavior:none}
   color:#dde1d2;
 }
 .gl-fallback .impact-on-track {position:relative;z-index:11;pointer-events:none}
-.gl-fallback .on-t-helm-scroll-object {background:center/contain no-repeat url('/renders/turn-0.webp?v=motion')}
+.gl-fallback .on-t-helm-scroll-object {background:center/contain no-repeat url('/lando-norris-source/renders/turn-0.webp?v=motion')}
 .gl-fallback .calendar-track-gl-target {background:center/contain no-repeat var(--layout-map);
   inset:22% 24% 12% 19%;
   transition: transform .5s ease;
@@ -207,7 +207,7 @@ html:has(.study-detail[open]) {overflow:hidden;overscroll-behavior:none}
 
 .transition-w:not([style*="transparent"])::before {
   content:"";position:absolute;inset:0;pointer-events:none;
-  background:url('/lite/assets/ln4-LN-logo-svg.svg') center / clamp(44px,6.5vw,110px) auto no-repeat;
+  background:url('/lando-norris-source/lite/assets/ln4-LN-logo-svg.svg') center / clamp(44px,6.5vw,110px) auto no-repeat;
 }
 .nav-ham:focus-visible,.nav-menu-link-w:focus-visible {outline-color:currentColor;outline-offset:3px}
 /* The active menu link doubles as a shortcut to the start of that page. */

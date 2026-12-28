@@ -3,8 +3,8 @@
   "use strict";
   const root = document.documentElement;
   const route = () => document.querySelector('[data-taxi-view]')?.dataset.page || "home";
-  const hrefs = new Map([['#/', '/'], ['#/calendar', '/calendar/'], ['#/on-track', '/on-track/'],
-    ['#/off-track', '/off-track/'], ['#/partners', '/partnerships/']]);
+  const hrefs = new Map([['#/', '/lando-norris-source/'], ['#/calendar', '/lando-norris-source/calendar/'], ['#/on-track', '/lando-norris-source/on-track/'],
+    ['#/off-track', '/lando-norris-source/off-track/'], ['#/partners', '/lando-norris-source/partnerships/']]);
   function resolveOldLink() {
     if (hrefs.has(location.hash)) location.replace(hrefs.get(location.hash));
   }
@@ -12,7 +12,7 @@
   window.addEventListener('hashchange', resolveOldLink);
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const mode = new URLSearchParams(location.search).get('mode');
-  const lite = () => '/lite/#/' + ({home:'', partnerships:'partners'}[route()] ?? route());
+  const lite = () => '/lando-norris-source/lite/#/' + ({home:'', partnerships:'partners'}[route()] ?? route());
   function fail(error) {
     if (error) console.warn('LN4: simplified view',error);
     if (document.hidden) document.addEventListener('visibilitychange', () => fail(), {once:true});
@@ -182,7 +182,7 @@
   runtime.graphicsReady = new Promise(done => {
     if (mode==='full' || mode==='eco' || runtime.staticMode || !window.Worker || !window.OffscreenCanvas) return done();
     let worker;
-    try { worker=new Worker('/graphics-check.js'); }
+    try { worker=new Worker('/lando-norris-source/graphics-check.js'); }
     catch { return done(); }
     let settled=false;
     const finish = available => {
@@ -247,7 +247,7 @@
       img.decoding='async';
       img.onload=present;
       frames.set(key,img);
-      img.src='/renders/turn-'+key+'.webp?v=motion';
+      img.src='/lando-norris-source/renders/turn-'+key+'.webp?v=motion';
     }
     function update(){
       pending=0;
@@ -394,7 +394,7 @@
         visible?.(p<.56&&!offscreen);
       };
       update();
-      import('/helmet-view.js').then(module=>{
+      import('/lando-norris-source/helmet-view.js').then(module=>{
         visible=module.mount(container,canvas,ctl.signal,paused,LNMotion);
         if(!ctl.signal.aborted)update();
       }).catch(error=>console.warn('LN4: helmet overlay unavailable',error));
@@ -404,8 +404,8 @@
     }
     const track=page.querySelector('.calendar-track-gl-target');
     if (track) {
-      if(track.dataset.course)track.style.setProperty('--layout-map','url(/courses/'+track.dataset.course+'.svg)');
-      import('/track-view.js').then(module=>module.mount(track,ctl.signal))
+      if(track.dataset.course)track.style.setProperty('--layout-map','url(/lando-norris-source/courses/'+track.dataset.course+'.svg)');
+      import('/lando-norris-source/track-view.js').then(module=>module.mount(track,ctl.signal))
         .catch(error=>console.warn('LN4: using the SVG course line',error));
     }
   }
@@ -699,7 +699,7 @@
       last=id;
       map.dataset.course=id;
       if(root.classList.contains('gl-fallback')){
-        map.style.setProperty('--layout-map','url("/courses/'+id+'.svg")');
+        map.style.setProperty('--layout-map','url("/lando-norris-source/courses/'+id+'.svg")');
         if(!motion.matches && typeof map.animate==='function'){
           map.getAnimations().forEach(anim=>{if(anim.id==='course-transition')anim.cancel()});
           map.animate([{opacity:.08,transform:'translateY(5px) scale(.98)'},{opacity:1,transform:'none'}],
@@ -788,7 +788,7 @@
     const isOpen=expanded();
     main.inert=isOpen;
     menu.inert=!isOpen;
-    const current=route()==='home' ? '/' : '/'+route();
+    const current=route()==='home' ? '/lando-norris-source/' : '/lando-norris-source/'+route()+'/';
     for (const link of document.querySelectorAll('a[aria-current="page"]')) {
       if(link.getAttribute('href')!==current)link.removeAttribute('aria-current');
     }
